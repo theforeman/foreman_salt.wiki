@@ -18,6 +18,8 @@ When a host with a Salt master defined requests a provisioning URL, we add the a
 
 When the build finishes or the host is deleted, the autosign record is deleted.
 
+Upon host deletion, the salt key is deleted as well.
+
 ## Highstate
 
 **Status**: :grinning: Complete
