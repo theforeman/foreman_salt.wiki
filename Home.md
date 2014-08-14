@@ -18,11 +18,17 @@ When a host with a Salt master defined requests a provisioning URL, we add the a
 
 When the build finishes or the host is deleted, the autosign record is deleted.
 
-## Highstate / Commands
+## Highstate
 
-**Status**: :grin: Foreman side complete, Smart Proxy needs `/salt/highstate/:host` API
+**Status**: :grinning: Complete
 
 "Run Salt" button is on the hosts page to run state.highstate.
+
+## Run other commands
+
+**Status**: :frowning: Not Done
+
+Support running additional commands on hosts or groups of host
 
 ## Reports & Facts
 
