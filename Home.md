@@ -1,0 +1,41 @@
+Welcome to the foreman_salt wiki!
+
+# Installation
+
+
+# Features
+
+## Autosign
+
+*Status*: Complete
+
+When a host with a Salt master defined, it requests a provisioning URL, we add the autosign record automatically.  When a build finishes or the host is deleted, the autosign record is deleted.
+
+## Highstate / Commands
+
+*Status*: Foreman side complete, Smart Proxy needs `/salt/highstate/:host` API
+
+"Run Salt" button is on the hosts page to run state.highstate.
+
+## Reports & Facts
+
+*Status*: Not Done
+
+Salt supports returners which provide an alternate path for clients to send their results.  This could be used to bring the reports and facts (grains) into Foreman.
+
+Docs:
+  - http://docs.saltstack.com/en/latest/ref/returners/index.html
+
+A default returner can be specified using ext_job_cache:
+  - http://docs.saltstack.com/en/latest/ref/configuration/master.html#ext-job-cache
+
+The idea is for clients to send their reports to the salt smart proxy via REST, to a url such as `/salt/returner/:host`, but there's a few problems to overcome:
+
+- Authenticating clients, should we sign the results w/ the minion's key?
+- Bypassing Foreman Smart Proxy auth for /salt/returner URL.
+
+## External Node Classifier
+
+*Status*: Not Done
+
+http://docs.saltstack.com/en/latest/ref/tops/all/salt.tops.ext_nodes.html
