@@ -2,7 +2,8 @@ Welcome to the foreman_salt wiki!
 
 # Installation
 
-TBA
+See [How_to_Install_a_Plugin](http://projects.theforeman.org/projects/foreman/wiki/How_to_Install_a_Plugin)
+for how to install Foreman plugins
 
 # Features
 
