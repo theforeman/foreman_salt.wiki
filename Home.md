@@ -2,24 +2,25 @@ Welcome to the foreman_salt wiki!
 
 # Installation
 
+TBA
 
 # Features
 
 ## Autosign
 
-*Status*: Complete
+**Status**: :fireworks: Complete
 
 When a host with a Salt master defined, it requests a provisioning URL, we add the autosign record automatically.  When a build finishes or the host is deleted, the autosign record is deleted.
 
 ## Highstate / Commands
 
-*Status*: Foreman side complete, Smart Proxy needs `/salt/highstate/:host` API
+**Status**: :grin: Foreman side complete, Smart Proxy needs `/salt/highstate/:host` API
 
 "Run Salt" button is on the hosts page to run state.highstate.
 
 ## Reports & Facts
 
-*Status*: Not Done
+**Status**: :frowning: Not Done
 
 Salt supports returners which provide an alternate path for clients to send their results.  This could be used to bring the reports and facts (grains) into Foreman.
 
@@ -36,6 +37,6 @@ The idea is for clients to send their reports to the salt smart proxy via REST, 
 
 ## External Node Classifier
 
-*Status*: Not Done
+**Status**: :frowning: Not Done
 
 http://docs.saltstack.com/en/latest/ref/tops/all/salt.tops.ext_nodes.html
