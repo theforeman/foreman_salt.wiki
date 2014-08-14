@@ -11,7 +11,9 @@ for how to install Foreman plugins
 
 **Status**: :grinning: Complete
 
-When a host with a Salt master defined, it requests a provisioning URL, we add the autosign record automatically.  When a build finishes or the host is deleted, the autosign record is deleted.
+When a host with a Salt master defined requests a provisioning URL, we add the autosign record automatically.
+
+When the build finishes or the host is deleted, the autosign record is deleted.
 
 ## Highstate / Commands
 
