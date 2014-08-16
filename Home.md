@@ -10,6 +10,10 @@ for how to install Foreman plugins
 
 # Features
 
+## Provisioning
+
+Hosts assigned a Salt Master will provision and register as minions automatically.  The default Foreman templates support this.
+
 ## Key Management
 
 **Status**: :grinning: Complete
