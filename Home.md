@@ -10,15 +10,17 @@ for how to install Foreman plugins
 
 # Features
 
-## Autosign
+## Key Management
 
 **Status**: :grinning: Complete
 
-When a host with a Salt master defined requests a provisioning URL, we add the autosign record automatically.
+### Autosign
 
-When the build finishes or the host is deleted, the autosign record is deleted.
+Foreman manages the lifecycle of a salt minion's keys.  When the minion provisions, the autosign record will be added automatically, and when the build finishes it is removed.
 
-Upon host deletion, the salt key is deleted as well.
+### Key Management
+
+Upon host deletion or rebuilding, the existing key is deleted.  Additionally, a full management UI for Salt Keys is available in Foreman under Infrastructure / Smart proxies, and select 'Salt Keys' from the button menu on the Salt Master.
 
 ## Highstate
 
@@ -34,7 +36,9 @@ Support running additional commands on hosts or groups of host
 
 ## Reports & Facts
 
-**Status**: :frowning: Not Done
+**Status**: :grin: In Progress
+
+A basic PoC for grains -> facts uploading is available. 
 
 Salt supports returners which provide an alternate path for clients to send their results.  This could be used to bring the reports and facts (grains) into Foreman.
 
@@ -46,8 +50,8 @@ A default returner can be specified using ext_job_cache:
 
 The idea is for clients to send their reports to the salt smart proxy via REST, to a url such as `/salt/returner/:host`, but there's a few problems to overcome:
 
-- Authenticating clients, should we sign the results w/ the minion's key?
-- Bypassing Foreman Smart Proxy auth for /salt/returner URL.
+- Authenticating clients - sign the results w/ the minion's key?
+- Bypassing Foreman Smart Proxy auth for /salt/returner URL, or providing some other middleware betwen Salt minion and the Smart Proxy
 
 ## External Node Classifier
 
