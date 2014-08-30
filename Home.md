@@ -1,5 +1,3 @@
-Welcome to the foreman_salt wiki!
-
 # Installation
 
 Both the Smart Proxy and the Foreman plug-in require Foreman 1.6.
@@ -87,6 +85,9 @@ Currently, we will upload the cached grains to Foreman when an external node cla
 
 ![](https://bitbin.de/images/grains.png)
 
+# Help
+
+If you find a bug, please file it in [Redmine](http://projects.theforeman.org/projects/salt/issues/new).  You can find us on freenode on #theforeman as well.
 
 # Future Ideas
 
