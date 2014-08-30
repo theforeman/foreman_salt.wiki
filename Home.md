@@ -17,16 +17,16 @@ The Salt smart proxy needs to run on the same server as your Salt master, and th
     Cmnd_Alias SALT = /usr/bin/salt, /usr/bin/salt-key
     foreman-proxy ALL = NOPASSWD: SALT
 
-Copy the `node.rb` script that comes with the smart_proxy_salt package, and put it in /etc/salt.  Edit the file, and configure it for your specific foreman configuration (URL, SSL settings, etc).
-
-Next, edit `/etc/salt/master` and configure node.rb to be your external node classifier:
+Next, configure Salt to use the Foreman external node classifier, edit `/etc/salt/master` and add:
 
     master_tops:
-      ext_nodes: /etc/salt/node.rb
+      ext_nodes: /usr/bin/foreman-node
 
-And also enable the autosign file, which the smart proxy will manage:
+While in /etc/salt/master, also enable the autosign file, which the smart proxy will manage:
 
     autosign_file: /etc/salt/autosign.conf
+
+You'll also need to copy `/etc/salt/foreman.yaml.example` to `/etc/salt/foreman.yaml`, and fill in the appropriate settings.
 
 ## Foreman
 
