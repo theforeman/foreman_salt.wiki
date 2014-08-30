@@ -2,10 +2,13 @@ Welcome to the foreman_salt wiki!
 
 # Installation
 
+Both the Smart Proxy and the Foreman plug-in require Foreman 1.6.
+
 See [How_to_Install_a_Plugin](http://theforeman.org/manuals/1.6/index.html#6.1InstallaPlugin)
 for more info.
 
 You will need to install the Smart Proxy Plug-In, `smart_proxy_salt`, as well as the Foreman plugn, `foreman_salt`.
+
 
 ## Smart Proxy
 
