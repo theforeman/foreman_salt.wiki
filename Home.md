@@ -10,7 +10,7 @@ You will need to install the Smart Proxy Plug-In, `smart_proxy_salt`, as well as
 
 ## Smart Proxy
 
-After installing the Salt smart proxy plug-in, edit `salt.yml` and set enabled to true. Start the foreman-proxy service.
+Install the Salt Smart Proxy package for your operating system (see install a plugin above).
 
 The Salt smart proxy needs to run on the same server as your Salt master, and the foreman-proxy user needs to be able to run the 'salt' and 'salt-key' commands via sudo.  You'll need to add something like this to /etc/sudoers:
 
@@ -32,7 +32,9 @@ Set group ownership to `foreman-proxy` and allow group writing:
     chgrp foreman-proxy /etc/salt/autosign.conf
     chmod g+w /etc/salt/autosign.conf
 
-You'll also need to copy `/etc/salt/foreman.yaml.example` to `/etc/salt/foreman.yaml`, and fill in the appropriate settings.
+You'll also need to copy `/etc/salt/foreman.yaml.example` to `/etc/salt/foreman.yaml`, and fill in the appropriate settings (if you're already using Puppet in Foreman, consult /etc/puppet/foreman.yaml or /etc/puppet/node.rb).
+
+Make sure to restart the foreman-proxy service at this point.
 
 ## Foreman
 
