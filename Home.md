@@ -28,6 +28,7 @@ While in /etc/salt/master, also enable the autosign file, which the smart proxy 
 
 Set group ownership to `foreman-proxy` and allow group writing:
 
+    touch /etc/salt/autosign.conf
     chgrp foreman-proxy /etc/salt/autosign.conf
     chmod g+w /etc/salt/autosign.conf
 
