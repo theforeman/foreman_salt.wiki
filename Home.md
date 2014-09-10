@@ -106,7 +106,7 @@ feature. This is done in addition to top.sls.
 In the example below, the inherited modules are coming from the host's host
 group, and you may add additional modules specifically to this new host:
 
-![](/static/images/plugins/salt/modules.png)
+![](https://bitbin.de/images/modules.png)
 
 ## 3.3 Key Management
 
@@ -123,20 +123,20 @@ finishes it is removed.  You may also manually enter an autosign entry, for
 example, to support automatically signing an entire domain managed outside
 foreman (e.g. '*.example.com').
 
-![](/static/images/plugins/salt/autosign.png)
+![](https://bitbin.de/images/autosign.png)
 
 ### 3.3.2 Keys
 
 The Salt Keys interface allows you to manually accept, reject, or delete keys.
 This is useful for managing hosts outside of Foreman's orchestration.
 
-![](/static/images/plugins/salt/key_management.png)
+![](https://bitbin.de/images/key_management.png)
 
 ## 3.4 Highstate
 
 "Run Salt" button on the hosts page will trigger a state.highstate run.
 
-![](/static/images/plugins/salt/runsalt.png)
+![](https://bitbin.de/images/runsalt.png)
 
 ## 3.5 Pillars
 
@@ -152,7 +152,7 @@ classifier is run (e.g. when running state.highstate).  You can view them in
 Foreman's Fact browser.  Structured facts are navigable by clicking on the name
 and drilling down in child values.
 
-![](/static/images/plugins/salt/grains.png)
+![](https://bitbin.de/images/grains.png)
 
 # 4 Help
 
