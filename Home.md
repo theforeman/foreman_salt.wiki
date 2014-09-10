@@ -22,7 +22,7 @@ foreman_salt.  These are compatible with Foreman 1.6 or newer.
 You will need to install the Smart Proxy plugin, `smart_proxy_salt`, as well
 as the Foreman plugin, `foreman_salt`.
 
-See [How to Install a Plugin](/manuals/latest/index.html#6.1InstallaPlugin)
+See [How to Install a Plugin](http://www.theforeman.org/manuals/latest/index.html#6.1InstallaPlugin)
 for more info.
 
 ## 2.1 Smart Proxy
