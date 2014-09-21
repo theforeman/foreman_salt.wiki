@@ -1,15 +1,15 @@
 # Salt Plugin
 
 Salt support in Foreman is implemented by two plugins, smart_proxy_salt and
-foreman_salt.  These are compatible with Foreman 1.6 or newer.
+foreman_salt. These are compatible with Foreman 1.6 or newer.
 
-Currently, only RPM's are available, but deb packages are being worked on.
+Currently RPMs and DEB packages are available in the official Foreman repositories.
 
 ## 1.1 Release Notes
 
 ### 1.1.1 Foreman plugin
 
-- **0.0.2**: First public release.  Support for automated provisioing of
+- **0.0.2**: First public release. Support for automated provisioning of
   minions, node classification, states, pillars, key management, highstate run
   on a node, and grain import
 
@@ -53,7 +53,7 @@ In `/etc/salt/master`, make the following changes:
         ext_pillar:
           - puppet: /usr/bin/foreman-node
 
-  - Enable the autosign file, which the smart proxy will manage:
+  - Enable the autosign file, which the Smart Proxy will manage:
 
         autosign_file: /etc/salt/autosign.conf
 
@@ -139,6 +139,10 @@ This is useful for managing hosts outside of Foreman's orchestration.
 "Run Salt" button on the hosts page will trigger a state.highstate run.
 
 ![](https://bitbin.de/images/runsalt.png)
+
+You can review executed state.highstate runs with the jobs runner on the Salt Master:
+
+    salt-run jobs.lookup_jid 20140921213537978546
 
 ## 3.5 Pillars
 
