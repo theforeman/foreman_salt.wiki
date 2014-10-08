@@ -118,7 +118,7 @@ Foreman provides an interface for adding Salt states to either a Foreman host gr
 In the example below, the inherited states are coming from the host's host
 group, and you may add additional states specifically to this new host:
 
-![](https://bitbin.de/images/modules.png)
+![](https://bitbin.de/images/states.png)
 
 ## 3.3 Key Management
 
