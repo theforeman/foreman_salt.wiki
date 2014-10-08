@@ -113,15 +113,10 @@ Provisioning works as follows on a host with a salt master defined:
 
 ## 3.2 Node Classification
 
-Foreman provides an interface for adding 'Salt modules' (Salt State files - SLS)
-to either a Foreman host group or a host.  This is currently incorrectly named
-as modules, and will be renamed to 'States' in the next release.
+Foreman provides an interface for adding Salt states to either a Foreman host group or a host. Salt will know to apply these states through the external node classification feature. This is done in addition to top.sls.
 
-Salt will know to apply these states through the external node classification
-feature. This is done in addition to top.sls.
-
-In the example below, the inherited modules are coming from the host's host
-group, and you may add additional modules specifically to this new host:
+In the example below, the inherited states are coming from the host's host
+group, and you may add additional states specifically to this new host:
 
 ![](https://bitbin.de/images/modules.png)
 
