@@ -22,17 +22,16 @@ Currently RPMs and DEB packages are available in the official Foreman repositori
   minions, node classification, states, pillars, key management, highstate run
   on a node, and grain import
 
+### 1.1.2 Smart Proxy plugin
+
+- **0.0.2**: First public release. See [the wiki](https://github.com/theforeman/smart_proxy_salt/wiki/Salt-Proxy-API)
+  for info on current API end points.
+
 ## 1.2 Contributors
 
 We'd like to thank the following people who contributed to ForemanSalt:
 
 Arnold Bechtoldt, Michael Moll, Stephen Benjamin
-
-
-### 1.1.2 Smart Proxy plugin
-
-- **0.0.2**: First public release. See [the wiki](https://github.com/theforeman/smart_proxy_salt/wiki/Salt-Proxy-API)
-  for info on current API end points.
 
 
 # 2. Installation
