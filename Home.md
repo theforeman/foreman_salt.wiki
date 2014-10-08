@@ -9,9 +9,25 @@ Currently RPMs and DEB packages are available in the official Foreman repositori
 
 ### 1.1.1 Foreman plugin
 
+- **0.0.4**:
+  - Fixed an issue where the ENC would not render correctly for any other environment than 'base'
+
+- **0.0.3**:
+  - Renamed 'Salt Modules' to the proper term, 'Salt States'
+  - Allowed periods in Salt state name
+  - Support Salt-specific environments
+  - Fixed an issue where a user could not delete a host without salt
+
 - **0.0.2**: First public release. Support for automated provisioning of
   minions, node classification, states, pillars, key management, highstate run
   on a node, and grain import
+
+## 1.2 Contributors
+
+We'd like to thank the following people who contributed to ForemanSalt:
+
+Arnold Bechtoldt, Michael Moll, Stephen Benjamin
+
 
 ### 1.1.2 Smart Proxy plugin
 
