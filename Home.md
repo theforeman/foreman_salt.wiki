@@ -60,29 +60,48 @@ In `/etc/salt/master`, make the following changes:
 
   - Configure Salt to use the Foreman external node classifier:
 
-        master_tops:
-          ext_nodes: /usr/bin/foreman-node
+    ```yaml
+    master_tops:
+      ext_nodes: /usr/bin/foreman-node
+    ````
 
   - In order to enable pillar data as well:
 
-        ext_pillar:
-          - puppet: /usr/bin/foreman-node
+    ```yaml
+    ext_pillar:
+      - puppet: /usr/bin/foreman-node
+    ```
 
   - Enable the autosign file, which the Smart Proxy will manage:
 
-        autosign_file: /etc/salt/autosign.conf
+    ```yaml
+    autosign_file: /etc/salt/autosign.conf
+    ```
 
-Set group ownership to foreman-proxy and allow group writing:
+  - Set group ownership to foreman-proxy and allow group writing:
 
-    touch /etc/salt/autosign.conf
-    chgrp foreman-proxy /etc/salt/autosign.conf
-    chmod g+w /etc/salt/autosign.conf
+        touch /etc/salt/autosign.conf
+        chgrp foreman-proxy /etc/salt/autosign.conf
+        chmod g+w /etc/salt/autosign.conf
 
-Lastly, edit `/etc/salt/foreman.yaml` to set the appropriate
-settings (if you're already using Puppet in Foreman, consult
-/etc/puppet/foreman.yaml or /etc/puppet/node.rb).
+  - Edit `/etc/salt/foreman.yaml` to set the appropriate settings:
 
-Make sure to restart the `foreman-proxy` service at this point.
+    ```yaml
+    ---
+    :proto: https
+    :host: foreman.example.com
+    :port: 443 
+    :ssl_ca: "/etc/puppet/ssl_ca.pem"
+    :ssl_cert: "/etc/puppet/client_cert.pem"
+    :ssl_key: "/etc/puppet/client_key.pem"
+    :timeout:  10
+    :salt:  /usr/bin/salt
+    :upload_grains:  true
+    ```
+
+    If your Smart Proxy uses SSL, then the certs and key configured in the YAML should be the same ones it uses to talk to Foreman. If you're already using Puppet in Foreman, consult `/etc/puppet/foreman.yaml` or `/etc/puppet/node.rb` for those settings.
+
+  - Lastly, restart the `foreman-proxy` service 
 
 ## 2.2 Foreman
 
