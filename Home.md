@@ -41,7 +41,7 @@ Major versions of `foreman_salt` correspond to specific Foreman releases, as sho
 
 We'd like to thank the following people who contributed to ForemanSalt:
 
-Arnold Bechtoldt, Michael Moll, Stephen Benjamin
+Arnold Bechtoldt, Daniel Lobato, Dominic Cleal, Michael Moll, Stephen Benjamin
 
 
 # 2. Installation
