@@ -7,7 +7,7 @@ Currently RPMs and DEB packages are available in the official Foreman repositori
 
 ## 1.1 Release Notes
 
-Major versions of foreman_salt correspond to specific Foreman releases, as show in the table below:
+Major versions of `foreman_salt` correspond to specific Foreman releases, as show in the table below.  Generally, the Smart Proxy API changes less often and `smart_proxy_salt` major version will be updated in such an occurrence, but it has yet to occur.
 
 | Foreman Version | Plugin Version |
 | --------------- | --------------:|
