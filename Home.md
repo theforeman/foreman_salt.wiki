@@ -7,6 +7,13 @@ Currently RPMs and DEB packages are available in the official Foreman repositori
 
 ## 1.1 Release Notes
 
+Major versions of foreman_salt correspond to specific Foreman releases, as show in the table below:
+
+| Foreman Version | Plugin Version |
+| --------------- | --------------:|
+| >= 1.6          | ~> 0.0         |
+| >= 1.7          | ~> 1.0         |
+
 ### 1.1.1 Foreman plugin
 
 - **1.0.0**:
