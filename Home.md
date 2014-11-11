@@ -9,6 +9,9 @@ Currently RPMs and DEB packages are available in the official Foreman repositori
 
 ### 1.1.1 Foreman plugin
 
+- **1.0.0**:
+  - Fixes for compatibility with Foreman 1.7 and other minor code clean-up only
+
 - **0.0.4**:
   - Fixed an issue where the ENC would not render correctly for any other environment than 'base'
 
