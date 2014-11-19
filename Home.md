@@ -1,20 +1,22 @@
 # Salt Plugin
 
 Salt support in Foreman is implemented by two plugins, smart_proxy_salt and
-foreman_salt. These are compatible with Foreman 1.6 or newer.
-
-Currently RPMs and DEB packages are available in the official Foreman repositories.
+foreman_salt. These are compatible with Foreman 1.6 or newer. RPM and DEB packages are available in the official Foreman repositories.
 
 ## 1.1 Release Notes
 
-Major versions of `foreman_salt` correspond to specific Foreman releases, as show in the table below.  Generally, the Smart Proxy API changes less often and `smart_proxy_salt` major version will be updated in such an occurrence, but it has yet to occur.
+Major versions correspond to specific Foreman releases, as shown in the table below.  
 
 | Foreman Version | Plugin Version |
-| --------------- | --------------:|
-| >= 1.6          | ~> 0.0         |
-| >= 1.7          | ~> 1.0         |
+| --------------- | ---------------|
+| 1.6.x           | 0.x            |
+| 1.7.x           | 1.x            |
 
 ### 1.1.1 Foreman plugin
+
+- **1.1.0**:
+  - Support for importing Salt state.highstate reports
+  - Fix an issue where Salt environment is not applied to a host from the hostgroup
 
 - **1.0.0**:
   - Fixes for compatibility with Foreman 1.7 and other minor code clean-up only
@@ -198,6 +200,31 @@ Foreman's Fact browser.  Structured facts are navigable by clicking on the name
 and drilling down in child values.
 
 ![](https://bitbin.de/images/grains.png)
+
+## 3.7 Reports
+
+When running `state.highstate`, you can have Foreman process the results and show them in the UI.   These reports show statistics about what was done, how long it took, complete with pie charts and file diffs.
+
+![](https://bitbin.de/images/reports.gif)
+
+By default, reports are uploaded to Foreman once every 10 minutes from the Salt master's job cache. You may modify the smart_proxy_salt cron job to customize this.
+
+### 3.7.1 Scheduling
+
+<b><u>Note</u></b>!! If you are using scheduling [as per the Salt documentation](http://docs.saltstack.com/en/latest/topics/jobs/schedule.html), this will NOT upload reports to Foreman as minions do not return locally called `state.highstate` runs to the job cache. This is being tracked as a feature request at https://github.com/saltstack/salt/issues/12653.
+
+If you want to schedule your minions to run Salt on a recurring basis, you could modify the cron job to execute something like this:
+
+```
+salt '*' state.highstate -b 100 && /usr/sbin/upload-salt-reports
+```
+
+Support for a [custom returner](http://docs.saltstack.com/en/latest/ref/returners/) is planned and this won't be necessary, however, there are limitations on both the Salt and Foreman Proxy side that make this currently impossible. Unfortunately the Foreman proxy in SSL mode requires client certificate authentication, but Salt does not use X509 for authorization.
+
+
+### 3.7.2. Scalability
+
+In a large environment, synchronous processing of Highstate reports for many thousands of nodes will not scale. To combat this, if you install the [ForemanTasks](http://github.com/theforeman/foreman-tasks) plugin, we'll automatically perform report importing asynchronously (status is viewable from the Monitor/ Tasks page).
 
 # 4 Help
 
