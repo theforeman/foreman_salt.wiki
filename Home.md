@@ -36,6 +36,8 @@ Major versions correspond to specific Foreman releases, as shown in the table be
 
 ### 1.1.2 Smart Proxy plugin
 
+- **1.0.0**: Support for uploading Salt state.highstate reports
+
 - **0.0.2**: First public release. See [the wiki](https://github.com/theforeman/smart_proxy_salt/wiki/Salt-Proxy-API)
   for info on current API end points.
 
