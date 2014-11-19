@@ -223,8 +223,7 @@ If you want to schedule your minions to run Salt on a recurring basis, you could
 
 <b>Why not use a returner?</b>
 
-Support for a [custom returner](http://docs.saltstack.com/en/latest/ref/returners/) would make this cron on the master unnecessary, however, there are limitations on both the Salt and Foreman Proxy side that make this impossible to do securely (for now). The Foreman proxy in SSL mode requires client certificate authentication, but Salt does not use X.509 for authorization.
-
+Support for a [custom returner](http://docs.saltstack.com/en/latest/ref/returners/) would make this cron on the master unnecessary, however, there are limitations on both the Salt and Foreman Proxy side that make this impossible to do securely (for now).
 
 ### 3.7.2. Scalability
 
