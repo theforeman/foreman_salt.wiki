@@ -3,14 +3,14 @@
 Salt support in Foreman is implemented by two plugins, smart_proxy_salt and
 foreman_salt. These are compatible with Foreman 1.6 or newer. RPM and DEB packages are available in the official Foreman repositories.
 
-## 1.1 Release Notes
-
 Major versions correspond to specific Foreman releases, as shown in the table below.  
 
 | Foreman Version | Plugin Version |
 | --------------- | ---------------|
 | 1.6.x           | 0.x            |
 | 1.7.x           | 1.x            |
+
+## 1.1 Release Notes
 
 ### 1.1.1 Foreman plugin
 
