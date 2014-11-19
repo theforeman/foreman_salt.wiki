@@ -215,18 +215,20 @@ By default, reports are uploaded to Foreman once every 10 minutes from the Salt 
 
 <b><u>Note</u></b>!! If you are using scheduling [as per the Salt documentation](http://docs.saltstack.com/en/latest/topics/jobs/schedule.html), this will NOT upload reports to Foreman as minions do not return locally called `state.highstate` runs to the job cache. This is being tracked as a feature request at https://github.com/saltstack/salt/issues/12653.
 
-If you want to schedule your minions to run Salt on a recurring basis, you could modify the cron job to execute something like this:
+If you want to schedule your minions to run Salt on a recurring basis, you could modify the cron job to execute something like this (doing in batches, if needed, see scalability section below as well):
 
 ```
-salt '*' state.highstate -b 100 && /usr/sbin/upload-salt-reports
+(salt '*' -b 1000 state.highstate && sleep 60 && /usr/sbin/upload-salt-reports) >> /var/log/foreman-proxy/salt-cron.log
 ```
 
-Support for a [custom returner](http://docs.saltstack.com/en/latest/ref/returners/) is planned and this won't be necessary, however, there are limitations on both the Salt and Foreman Proxy side that make this currently impossible. Unfortunately the Foreman proxy in SSL mode requires client certificate authentication, but Salt does not use X509 for authorization.
+<b>Why not use a returner?</b>
+
+Support for a [custom returner](http://docs.saltstack.com/en/latest/ref/returners/) would make this cron on the master unnecessary, however, there are limitations on both the Salt and Foreman Proxy side that make this impossible to do securely (for now). The Foreman proxy in SSL mode requires client certificate authentication, but Salt does not use X.509 for authorization.
 
 
 ### 3.7.2. Scalability
 
-In a large environment, synchronous processing of Highstate reports for many thousands of nodes will not scale. To combat this, if you install the [ForemanTasks](http://github.com/theforeman/foreman-tasks) plugin, we'll automatically perform report importing asynchronously (status is viewable from the Monitor/ Tasks page).
+In a large environment, synchronous processing of Highstate reports for many thousands of nodes will not scale.  However, we can move processing to be an async task: if you install the [ForemanTasks](http://github.com/theforeman/foreman-tasks) plugin, we'll automatically perform report importing asynchronously (status is viewable from the Monitor/ Tasks page).
 
 # 4 Help
 
