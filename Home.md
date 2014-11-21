@@ -179,11 +179,13 @@ This is useful for managing hosts outside of Foreman's orchestration.
 
 ## 3.4 Highstate
 
-"Run Salt" button on the hosts page will trigger a state.highstate run.
+"Run Salt" button on the hosts page will trigger a `state.highstate` run.
 
 ![](https://bitbin.de/images/runsalt.png)
 
-You can review executed state.highstate runs with the jobs runner on the Salt Master:
+Results of a highstate run will show up in Monitor / Reports if using the upload-salt-reports feature of the Smart Proxy. See [Reports](#37-reports) for more info.
+
+You can also review executed state.highstate runs with the jobs runner on the Salt Master:
 
     salt-run jobs.lookup_jid 20140921213537978546
 
