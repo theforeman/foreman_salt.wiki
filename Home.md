@@ -207,6 +207,8 @@ and drilling down in child values.
 
 ## 3.7 Reports
 
+**Reports are available starting with foreman_salt 1.1 and smart_proxy_salt 1.0.**
+
 When running `state.highstate`, you can have Foreman process the results and show them in the UI.   These reports show statistics about what was done, how long it took, complete with pie charts and file diffs.
 
 ![](https://bitbin.de/images/reports.gif)
