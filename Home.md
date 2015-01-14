@@ -16,6 +16,9 @@ The core plugin's major version will increment with the specific Foreman release
 
 ### 1.1.1 Foreman plugin
 
+- **1.1.1**:
+  - Small bug fix for handling Foreman rollbacks correctly when orchestration fails
+
 - **1.1.0**:
   - Support for importing Salt state.highstate reports
   - Fix an issue where Salt environment is not applied to a host from the hostgroup
