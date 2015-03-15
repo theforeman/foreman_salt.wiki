@@ -1,6 +1,18 @@
 # Documentation for Foreman Salt 2.0 [is now hosted on theforeman.org](http://theforeman.org/plugins/foreman_salt/2.0/)
 
-# Earlier version is below
+# 1.0 documentation is below
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
 
 ***
 
