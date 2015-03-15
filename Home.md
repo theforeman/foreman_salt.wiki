@@ -1,3 +1,9 @@
+# Documentation for Foreman Salt 2.0 [is now hosted on theforeman.org](http://theforeman.org/plugins/foreman_salt/2.0/)
+
+# Earlier version is below
+
+***
+
 # Salt Plugin
 
 Salt support in Foreman is implemented by two plugins, smart_proxy_salt and
